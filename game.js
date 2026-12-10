@@ -1,7 +1,7 @@
-const GAME={year:2026, published:[10,11], timezone:'America/Lima'};
-const titles=['Una Navidad sin gatas','El bosque encantado','La cabaña abandonada','El puente del guardián','La biblioteca prohibida','El laboratorio de pociones','La cueva de los cristales','El pueblo de los gatos','La torre del hechicero','La primera prisionera','La gran fuga','El lago congelado','El templo de los recuerdos','El tren fantasma','La aldea navideña','El tesoro navideño','El laberinto mágico','La segunda prisionera','El ejército de peluches','El castillo oscuro','El duelo contra el desconocido','El secreto del villano'];
+const GAME={year:2026, published:[10,11,12], timezone:'America/Lima'};
+const titles=['Una Navidad sin gatas','El bosque encantado','La cabaña del abuelo gato','El puente del guardián','La biblioteca prohibida','El laboratorio de pociones','La cueva de los cristales','El pueblo de los gatos','La torre del hechicero','La primera prisionera','La gran fuga','El lago congelado','El templo de los recuerdos','El tren fantasma','La aldea navideña','El tesoro navideño','El laberinto mágico','La segunda prisionera','El ejército de peluches','El castillo oscuro','El duelo contra el desconocido','El secreto del villano'];
 const preview=location.protocol==='file:';
-function today(){return new Intl.DateTimeFormat('en-CA',{timeZone:GAME.timezone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).filter(p=>p.type!=='literal').reduce((a,p)=>(a[p.type]=p.value,a),{});}
-function available(day){const d=today();return preview||Number(d.year+d.month+d.day)>=Number(`${GAME.year}12${day}`);}
+function today(){return new Intl.DateTimeFormat('en-CA',{timeZone:GAME.timezone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).filter(p=>p.type!=='literal').reduce((a,p)=>(a[p.type]=p.value,a),{});} 
+function available(day){const d=today();return preview||Number(d.year+d.month+d.day)>=Number(`${GAME.year}12${day}`);} 
 function completed(){try{return JSON.parse(localStorage.getItem('miau-completed-v3')||'[]').filter(n=>Number.isInteger(n));}catch{return [];}}
 function finish(day){try{localStorage.setItem('miau-completed-v3',JSON.stringify([...new Set([...completed(),day])]));}catch{}}
