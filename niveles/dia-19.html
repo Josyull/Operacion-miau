@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El reino de los eclipses · Operación Miau</title>
+<link rel="stylesheet" href="dia-19.css?v=1">
+<script src="../game.js"></script>
+<script defer src="dia-19.js?v=1"></script>
+</head>
+<body>
+<main>
+<nav><a href="../index.html" id="calendar">← Calendario</a><span>19 DIC · CAPÍTULO X</span></nav>
+<header>
+<p class="eyebrow">OPERACIÓN MIAU · MUNDO DEL VINILO IV</p>
+<h1>El reino de los eclipses</h1>
+<p class="subtitle">La última puerta del Mundo del Vinilo.</p>
+<div class="tools"><button id="music" aria-pressed="false">♫ Activar música</button><button id="hint">✧ Pista</button><button id="journalBtn">▤ Diario</button></div>
+<p class="micro" id="musicStatus" aria-live="polite"></p>
+</header>
+<section class="panel" id="locked" hidden><h2>El eclipse todavía no ha llegado</h2><p>Regresa el 19 de diciembre.</p></section>
+<div id="level" hidden>
+<div id="route" class="route" aria-label="Recorrido"></div>
+<section id="explore" class="panel" hidden>
+<p class="eyebrow" id="sceneNum"></p><h2 id="sceneName"></h2>
+<div class="scene"><img id="sceneImage" alt=""><div id="hotspots" class="hotspots"></div></div>
+<div class="dialogue"><p class="speaker" id="speaker"></p><p id="dialogue" aria-live="polite"></p></div>
+<p id="clueCount" class="clueCount" aria-live="polite"></p>
+<div class="tools between"><button id="back">← Volver</button><button class="gold" id="next">Continuar →</button></div>
+<p class="micro">Toca los símbolos ✧ para descubrir pistas. Lee todas para continuar.</p>
+</section>
+<section id="duel" class="panel" hidden>
+<p class="eyebrow">ÚLTIMO GUARDIÁN · DPR IAN</p><h2>El duelo del eclipse</h2>
+<div class="scene"><img id="duelArt" src="../assets/escenarios/c10-duelo.webp" alt="Chemi frente a DPR IAN en el escenario del eclipse"><div class="hotspots" id="duelHotspots"></div></div>
+<p id="duelClueCount" class="clueCount"></p>
+<div class="duelstats"><span id="lives" aria-label="Vidas"></span><strong id="round"></strong></div>
+<div class="progress"><div id="progress"></div></div>
+<div class="dialogue centered"><p class="speaker">DPR IAN</p><p id="duelStatus" aria-live="polite">Observa cada destello. No te dejes engañar por las notas repetidas.</p><p id="noteCount" class="micro"></p></div>
+<div class="record" aria-label="Vinilo de cuatro notas">
+<button class="pad pink" data-pad="0" aria-label="Rojo, tecla 1" disabled><span>♪</span><small>1</small></button>
+<button class="pad blue" data-pad="1" aria-label="Azul, tecla 2" disabled><span>☾</span><small>2</small></button>
+<button class="pad goldpad" data-pad="2" aria-label="Dorado, tecla 3" disabled><span>✦</span><small>3</small></button>
+<button class="pad green" data-pad="3" aria-label="Verde, tecla 4" disabled><span>♬</span><small>4</small></button>
+<div class="label-disc" aria-hidden="true">◐<small>ECLIPSE</small></div>
+</div>
+<div class="tools centered"><button class="gold" id="start">Iniciar ronda</button><button id="echo" disabled>🐾 Eco fiel</button></div>
+<p class="micro centered">Mira las luces, recuerda el orden y repítelo. Cada destello equivale a una pulsación, incluso si se repite el mismo color. Puedes usar las teclas 1–4. Responde sin límite de tiempo.</p>
+<button id="leave">← Regresar al encuentro</button>
+</section>
+<section id="quiz" class="panel" hidden>
+<p class="eyebrow">PRUEBA FINAL · ARCHIVO DE LOS ECOS</p><h2>Diez canciones, diez secretos</h2>
+<div class="scene"><img id="quizArt" src="../assets/escenarios/c10-archivo.webp" alt="Chemi y DPR IAN en un archivo de discos musicales"></div>
+<div class="dialogue"><p class="speaker">DPR IAN</p><p>«Tu memoria ha vencido al eclipse. Ahora quiero saber cuánto conoces de mis canciones. No hay prisa, Chemi; cada acierto iluminará el mapa».</p></div>
+<div class="quizhead"><span id="quizCount"></span><span id="quizErrors"></span></div>
+<div class="progress"><div id="quizProgress"></div></div>
+<div id="quizStars" class="quizstars" aria-label="Preguntas completadas"></div>
+<h3 id="question"></h3><div id="answers" class="answers"></div>
+<p id="quizFeedback" class="feedback" aria-live="polite"></p>
+<button id="nextQuestion" class="gold wide" hidden>Continuar →</button>
+</section>
+<section id="reward" class="panel reward" hidden>
+<p class="eyebrow">MUNDO DEL VINILO · MISIÓN SUPERADA</p><h2>¡Sorpresa desbloqueada!</h2>
+<img class="victory" id="rewardArt" src="../assets/escenarios/c10-victoria.webp" alt="Selfie de Chemi, DPR IAN y su perrito">
+<div class="dialogue"><p class="speaker">DPR IAN</p><p>«¡Lo lograste, Chemi! Aquí tienes la última pieza del mapa. El Enmascarado se esconde en un castillo más allá de las montañas. Sigue la luna hasta el puente de piedra. Fresita y Tigre te esperan».</p></div>
+<div class="rewards"><div>🎁 <strong>Décimo regalo</strong><small>Te espera en el mundo real.</small></div><div>🗺 <strong>Fragmento IV de IV</strong><small>Ruta hacia el castillo</small></div></div>
+<div class="map" id="mapPieces" aria-label="Fragmentos obtenidos"></div><p id="mapStatus" class="micro"></p>
+<div class="route-card"><span>🌙</span><span class="dash"></span><span>⛰️</span><span class="dash"></span><span>🌉</span><span class="dash"></span><span>🏰</span></div>
+<p class="micro">Reino del eclipse · Montañas · Puente de piedra · Castillo del Enmascarado</p>
+<p>Chemi se acerca emocionada para una última foto. El Mundo del Vinilo les desea buena suerte.</p>
+<a class="button gold wide" href="../index.html" id="return">Volver al calendario</a>
+</section>
+<section id="journal" class="panel" hidden><h2>Diario de viaje</h2><div id="entries"></div><button id="closeJournal">Cerrar diario</button></section>
+<button class="reset" id="reset">Reiniciar solo este capítulo</button>
+</div>
+<footer>Una aventura hecha especialmente para ti. ♡</footer>
+</main>
+<audio id="audio" loop preload="none"></audio>
+</body></html>
