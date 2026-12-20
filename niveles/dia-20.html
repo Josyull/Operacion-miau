@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El paso de la avalancha · Operación Miau</title><link rel="stylesheet" href="dia-20.css?v=1">
+<script src="../game.js"></script><script defer src="dia-20.js?v=1"></script></head>
+<body><main>
+<nav><a href="../index.html" id="calendar">← Calendario</a><span>20 DIC · CAPÍTULO XI</span></nav>
+<header><p class="eyebrow">OPERACIÓN MIAU · RUMBO AL CASTILLO</p><h1>El paso de la avalancha</h1><p class="subtitle">La última montaña antes del castillo del Enmascarado.</p>
+<div class="tools"><button id="music" aria-pressed="false">♫ Activar música</button><button id="hint">✧ Pista</button><button id="journalBtn">▤ Diario</button></div><p class="micro" id="musicStatus" aria-live="polite"></p></header>
+<section class="panel" id="locked" hidden><h2>El paso todavía está cerrado</h2><p>Regresa el 20 de diciembre.</p></section>
+<div id="level" hidden><div class="route" id="route" aria-label="Recorrido"></div>
+<section class="panel" id="explore" hidden>
+<p class="eyebrow" id="sceneNum"></p><h2 id="sceneName"></h2>
+<div class="scene"><img id="sceneImage" alt=""><div class="hotspots" id="hotspots"></div></div>
+<div class="dialogue"><p class="speaker" id="speaker">Chemi</p><p id="dialogue" aria-live="polite"></p></div>
+<p id="clueCount" class="clueCount" aria-live="polite"></p>
+<div class="tools between"><button id="back">← Volver</button><button id="next" class="gold">Continuar →</button></div>
+<p class="micro">Toca los símbolos ✧. Descubre todas las pistas para seguir.</p>
+</section>
+<section class="panel game" id="challenge" hidden>
+<div class="gameheading"><div><p class="eyebrow">DESAFÍO DE LA MONTAÑA</p><h2>¡Escapa de la avalancha!</h2></div><button id="pause" hidden>Ⅱ Pausa</button></div>
+<div class="stats"><div><span class="micro">VIDAS</span><strong id="lives" class="hearts" aria-live="polite">♥♥♥♥♥</strong></div><div><span class="micro">TRAMO</span><strong id="wave">1 / 3</strong></div><div><span class="micro">TIEMPO</span><strong id="time" class="timer">16 s</strong></div></div>
+<div class="progress" aria-label="Progreso del deslizamiento"><div id="progress"></div></div>
+<div class="gameplay" id="gameplay" aria-label="Escenario interactivo de la avalancha">
+<canvas id="board" width="480" height="570" aria-label="Controla a Chemi de izquierda a derecha para esquivar nieve, hielo y rocas."></canvas>
+<div class="game-overlay" id="gameOverlay"><div class="overlay-card"><p class="eyebrow" id="overlayKicker">PRIMER TRAMO</p><h3 id="overlayTitle">¡Sujétate, Chemi!</h3><p id="overlayText">Arrastra a Chemi o usa la barra inferior: esquiva la nieve y las rocas hasta llegar a un lugar seguro.</p><button id="start" class="gold">Comenzar →</button></div></div>
+</div>
+<div class="control-area">
+<div class="control-caption"><span>← Izquierda</span><span>Derecha →</span></div>
+<label class="sr-only" for="slider">Mover a Chemi de izquierda a derecha</label><input type="range" id="slider" min="0" max="100" value="50" step="0.5" aria-label="Mover a Chemi horizontalmente">
+<div class="control-buttons"><button id="left" aria-label="Mover a la izquierda">←</button><p class="micro" id="gameStatus" aria-live="polite">Mantén presionado o arrastra la barra.</p><button id="right" aria-label="Mover a la derecha">→</button></div>
+</div>
+<p class="micro centered">Toca o arrastra dentro del escenario, desliza la barra, o usa ← y → en el teclado. Evita los impactos y las zonas de peligro.</p>
+</section>
+<section class="panel reward" id="reward" hidden>
+<p class="eyebrow">CAPÍTULO XI · MISIÓN SUPERADA</p><h2>¡Sorpresa desbloqueada!</h2>
+<img id="rewardArt" class="victory" alt="Chemi abraza a su perrito junto al castillo nevado">
+<div class="dialogue"><p class="speaker">Chemi</p><p>«¡Lo logramos, amiguito! Estamos frente al castillo. Fresita, Tigre… ¡ya casi llegamos!»</p></div>
+<div class="rewards"><div>🎁 <strong>Undécimo regalo</strong><small>Te espera en el mundo real.</small></div><div>🏰 <strong>El castillo localizado</strong><small>El próximo paso es encontrar la entrada.</small></div></div>
+<div class="dialogue letter"><p class="speaker">El Enmascarado</p><p>«Has llegado más lejos de lo que esperaba. La puerta del castillo todavía guarda sus secretos, Chemi. Descansa. Nos veremos muy pronto».</p></div>
+<a class="button gold wide" href="../index.html" id="return">Volver al calendario</a>
+</section>
+<section class="panel" id="journal" hidden><h2>Diario de viaje</h2><div id="entries"></div><button id="closeJournal">Cerrar diario</button></section>
+<button id="reset" class="reset">Reiniciar solo este capítulo</button>
+</div><footer>Una aventura hecha especialmente para ti. ♡</footer>
+</main><audio id="audio" loop preload="none"></audio>
+</body></html>
