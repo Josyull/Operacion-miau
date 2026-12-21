@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La torre del reflejo · Operación Miau</title><link rel="stylesheet" href="dia-21.css?v=1"><script src="../game.js"></script><script defer src="dia-21.js?v=1"></script></head>
+<body><main>
+<nav><a id="calendar" href="../index.html">← Calendario</a><span>21 DIC · CAPÍTULO XII</span></nav>
+<header><p class="eyebrow">OPERACIÓN MIAU · LOS SECRETOS DEL CASTILLO</p><h1>La torre del reflejo</h1><p class="subtitle">A veces, lo desconocido tiene nuestro propio rostro.</p>
+<div class="tools"><button id="music" aria-pressed="false">♫ Activar música</button><button id="hint">✧ Pista</button><button id="journalBtn">▤ Diario</button></div><p class="micro" id="musicStatus" aria-live="polite"></p></header>
+<section id="locked" class="panel" hidden><h2>La torre permanece cerrada</h2><p>Regresa el 21 de diciembre.</p></section>
+<div id="level" hidden><div class="route" id="route"></div>
+<section class="panel" id="explore" hidden>
+<p class="eyebrow" id="sceneNum"></p><h2 id="sceneName"></h2><div class="scene"><img id="sceneImage" alt=""><div id="hotspots" class="hotspots"></div></div>
+<div class="dialogue"><p id="speaker" class="speaker"></p><p id="dialogue" aria-live="polite"></p></div><p id="clueCount" class="clueCount" aria-live="polite"></p>
+<div class="tools between"><button id="back">← Volver</button><button id="next" class="gold">Continuar →</button></div><p class="micro">Toca los pequeños símbolos ✧ y descubre todas las pistas.</p>
+</section>
+<section class="panel rhythm" id="challenge" hidden>
+<div class="battlehead"><div><p class="eyebrow">COMBATE · ANTICHEMI</p><h2>El pulso del reflejo</h2></div><button id="pause" hidden>Ⅱ Pausa</button></div>
+<p class="micro intro">Solo los sellos tocados en el instante exacto podrán romper su magia.</p>
+<div class="stats"><div><span>VIDAS</span><strong id="lives" class="hearts">♥♥♥♥♥</strong></div><div><span>FASE</span><strong id="phase">1 / 3</strong></div><div><span>ACIERTOS</span><strong id="hits">0 / 10</strong></div><div><span>COMBO</span><strong id="combo">0</strong></div></div>
+<div class="enemybar"><div><strong>Magia de Antichemi</strong><span id="goal"></span></div><div class="progress"><div id="enemyProgress"></div></div></div>
+<div class="arena" id="arena" aria-label="Zona de batalla de sellos mágicos">
+<div class="arena-shade"></div><div class="feedback" id="feedback" aria-live="polite"></div>
+<button class="seal" id="target" hidden aria-label="Tocar sello mágico">
+<span class="outer-diamond"></span><span class="seal-core"><span>✦</span></span>
+</button>
+<div class="arena-overlay" id="overlay"><div class="overlay-card"><p class="eyebrow" id="overlayKicker">FASE I</p><h3 id="overlayTitle">Escucha el pulso</h3><p id="overlayText">Cuando el contorno que se cierra coincida con el sello, toca el centro.</p><button id="start" class="gold">Comenzar →</button></div></div>
+</div>
+<div class="timing-panel">
+<div class="timing-caption"><span>Antes</span><strong>Ahora ✦</strong><span>Después</span></div>
+<div class="timingbar" id="timingBar" aria-label="Medidor del momento correcto"><div class="timing-zone" id="timingZone"></div><div class="timing-marker" id="timingMarker"></div></div>
+<p class="micro centered" id="status" aria-live="polite">Cuando el marcador entre en la zona dorada, toca el sello.</p>
+</div>
+<p class="micro centered">Toca el objetivo cuando su contorno coincida con el núcleo dorado. En PC también puedes utilizar el ratón o la barra espaciadora. No hace falta sincronizarlo con la canción MP3.</p>
+<button id="retreat">← Volver al encuentro</button>
+</section>
+<section class="panel" id="mark" hidden>
+<p class="eyebrow">TRAS EL DUELO</p><h2>La marca del espejo</h2>
+<div class="scene"><img id="markArt" alt="Antichemi deja una X mágica sobre el dorso de la mano de Chemi"></div>
+<div class="dialogue"><p class="speaker">Antichemi</p><p>«Vaya, Chemi. Eres más fuerte de lo que creía. No pienses que esto ha terminado».</p><p>Antichemi se acerca y toma su mano. Una pequeña X violeta aparece sobre su piel, como si el reflejo hubiera dejado un sello.</p></div>
+<div class="dialogue"><p class="speaker">Chemi</p><p>«¿Qué… qué es esto? ¿Quién eres de verdad?»</p></div>
+<button id="markNext" class="gold wide">Ver qué hace Antichemi →</button>
+</section>
+<section class="panel reward" id="reward" hidden>
+<p class="eyebrow">CAPÍTULO XII · MISIÓN SUPERADA</p><h2>¡Sorpresa desbloqueada!</h2><img id="rewardArt" class="victory" alt="Antichemi se desvanece en el espejo mientras Chemi mira su mano marcada">
+<div class="dialogue"><p class="speaker">Antichemi</p><p>«Ya lo entenderás. Hasta pronto, mi queridísima Chemi».</p><p>La figura desaparece dentro del espejo. Chemi mira la X de su mano; su perrito se acerca para tranquilizarla.</p></div>
+<div class="rewards"><div>🎁 <strong>Duodécimo regalo</strong><small>Te espera en el mundo real.</small></div><div><span class="mark-x">✕</span> <strong>Marca misteriosa</strong><small>¿Qué significa este sello?</small></div></div>
+<p>Junto al espejo ha quedado una pequeña caja. Las gatitas siguen en algún lugar del castillo, y Chemi no se rendirá.</p>
+<a class="button gold wide" id="return" href="../index.html">Volver al calendario</a>
+</section>
+<section class="panel" id="journal" hidden><h2>Diario de viaje</h2><div id="entries"></div><button id="closeJournal">Cerrar diario</button></section>
+<button class="reset" id="reset">Reiniciar solo este capítulo</button>
+</div><footer>Una aventura hecha especialmente para ti. ♡</footer></main><audio id="audio" loop preload="none"></audio></body></html>
