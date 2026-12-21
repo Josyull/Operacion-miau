@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>El salón de las realidades · Operación Miau</title><link rel="stylesheet" href="dia-22.css?v=1"><script src="../game.js"></script><script defer src="dia-22.js?v=1"></script></head>
+<body><main>
+<nav><a id="calendar" href="../index.html">← Calendario</a><span>22 DIC · CAPÍTULO XIII</span></nav>
+<header><p class="eyebrow">OPERACIÓN MIAU · LOS SECRETOS DEL CASTILLO</p><h1>El salón de las realidades</h1><p class="subtitle">Un mismo rostro. Incontables destinos.</p>
+<div class="tools"><button id="music" aria-pressed="false">♫ Activar música</button><button id="hint">✧ Pista</button><button id="journalBtn">▤ Diario</button></div><p class="micro" id="musicStatus" aria-live="polite"></p></header>
+<section id="locked" class="panel" hidden><h2>El salón aún está cerrado</h2><p>Regresa el 22 de diciembre.</p></section>
+<div id="level" hidden><div class="route" id="route"></div>
+<section class="panel" id="explore" hidden>
+<p class="eyebrow" id="sceneNum"></p><h2 id="sceneName"></h2><div class="scene"><img id="sceneImage" alt=""><div id="hotspots" class="hotspots"></div></div>
+<div class="dialogue"><p id="speaker" class="speaker"></p><p id="dialogue" aria-live="polite"></p></div><p id="clueCount" class="clueCount" aria-live="polite"></p>
+<div class="tools between"><button id="back">← Volver</button><button id="next" class="gold">Continuar →</button></div><p class="micro">Toca los símbolos ✧ para observar cada reflejo. Examina todas las pistas antes de seguir.</p>
+</section>
+<section class="panel" id="photo" hidden>
+<p class="eyebrow">EL ÚLTIMO ESPEJO</p><h2>Una fotografía entre las cenizas</h2>
+<div class="scene"><img id="photoArt" alt="Chemi y Rocket encuentran un espejo roto y una fotografía quemada"></div>
+<div class="dialogue"><p class="speaker" id="photoSpeaker">Chemi</p><p id="photoText" aria-live="polite">El espejo del fondo no muestra ninguna realidad. Está roto. En el suelo, entre trozos de cristal y ceniza, hay una fotografía vieja.</p></div>
+<button class="gold wide" id="raisePhoto">Levantar la fotografía →</button>
+<div id="photoInspect" hidden>
+<img class="photo-detail" id="photoDetail" alt="Detalle de la fotografía: Antichemi sonríe junto a una parte completamente quemada">
+<div class="photo-fragments" id="photoFragments">
+<button id="photoLeft"><span>✧</span><strong>El lado intacto</strong><small>Examinar el rostro</small></button>
+<button id="photoRight"><span>✧</span><strong>El lado quemado</strong><small>Examinar las cenizas</small></button>
+</div>
+<p class="clueCount" id="photoCount" aria-live="polite"></p>
+</div>
+<div class="tools between"><button id="photoBack">← Volver al salón</button><button id="hear" class="gold" hidden>Escuchar los pasos →</button></div>
+</section>
+<section class="panel" id="talk" hidden>
+<p class="eyebrow">LA VERDAD DE ANTICHEMI</p><h2>Un mundo que ya no existe</h2>
+<div class="scene"><img id="talkArt" alt="Antichemi se acerca a Chemi junto al espejo destruido, con Rocket cerca"></div>
+<div class="dialogue spoken"><p id="talkSpeaker" class="speaker"></p><p id="talkText" aria-live="polite"></p></div>
+<div id="choices" class="choices" hidden><button id="choiceA">«Tu dolor no tiene que destruir otros mundos».</button><button id="choiceB">«No sé todo lo que perdiste, pero quiero escucharte».</button></div>
+<p id="talkProgress" class="micro"></p>
+<div class="tools between"><button id="talkBack">← Anterior</button><button id="talkNext" class="gold">Continuar →</button></div>
+</section>
+<section class="panel" id="push" hidden>
+<p class="eyebrow">EL ESPEJO SE ABRE</p><h2>¡Rocket!</h2>
+<div class="scene"><img id="pushArt" alt="Antichemi empuja a Chemi hacia un espejo oscuro, Rocket queda del otro lado"></div>
+<div class="dialogue"><p class="speaker">Antichemi</p><p>«Siempre tenías algo que perder, Chemi. Veamos qué haces cuando te lo quiten».</p><p>La X de la mano de Chemi comienza a arder con luz violeta. Antes de que pueda reaccionar, Antichemi la empuja hacia el espejo.</p></div>
+<div class="dialogue"><p class="speaker">Chemi</p><p>«¡Rocket, no! ¡Rocket!»</p><p>Rocket corre hacia ella, pero la superficie del espejo se cierra. Sus ladridos se apagan al otro lado del cristal.</p></div>
+<button id="fall" class="gold wide">Continuar →</button>
+</section>
+<section class="panel reward void-panel" id="void" hidden>
+<p class="eyebrow">CAPÍTULO XIII · CONTINUARÁ</p><h2>En ninguna parte</h2>
+<img id="voidArt" class="victory" alt="Chemi cae sola en un vacío oscuro, sin Rocket">
+<div class="fall-text"><p>Chemi cae.</p><p>No hay suelo, ni cielo, ni una salida a la vista.</p><p>«…¿Rocket?»</p><p>La X de su mano es la única luz.</p></div>
+<div class="end-card"><strong>Capítulo XIII superado</strong><span>🎁 Sorpresa desbloqueada en el mundo real.</span></div>
+<a class="button gold wide" id="return" href="../index.html">Volver al calendario</a>
+</section>
+<section class="panel" id="journal" hidden><h2>Diario de viaje</h2><div id="entries"></div><button id="closeJournal">Cerrar diario</button></section>
+<button class="reset" id="reset">Reiniciar solo este capítulo</button>
+</div><footer>Una aventura hecha especialmente para ti. ♡</footer></main><audio id="audio" loop preload="none"></audio></body></html>
