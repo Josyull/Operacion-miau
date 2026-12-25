@@ -1,0 +1,94 @@
+// Operación Miau · Capítulo XV: Rocket. Pistas de audio opcionales en assets/musica.
+const C15={music:'rocket-exploracion.mp3',volume:.32};
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id),DEMO=window.__MIAU_DEMO__===true||location.protocol==='file:',KEY=(DEMO?'miau-preview-':'miau-level-')+'24-v1',FOUND='miau-fresita-encontrada-v1';
+const scenes=[{name:'Al otro lado del cristal',short:'Espejos',img:'espejos',intro:'Rocket sigue junto al espejo que se tragó a Chemi. Rasca el cristal con cuidado y ladra, pero ya no obtiene respuesta. El olor de Chemi se desvanece; debe encontrar otra manera de ayudarla.',spots:[
+ ['a1','El espejo cerrado',72,31,'Rocket apoya el hocico en el cristal. Ya no hay un portal abierto. Chemi no está aquí.'],
+ ['a2','La pata de Rocket',58,48,'Rocket vuelve a intentarlo con la pata, pero el espejo permanece frío y sólido.'],
+ ['a3','Una salida',12,65,'Una corriente de aire llega desde una galería lateral. Hay olores nuevos. Rocket levanta las orejas.']]},
+ {name:'Un olor entre las piedras',short:'Galería',img:'galeria',intro:'Rocket baja por una larga galería. Entre el olor de la piedra húmeda y la cera, descubre algo familiar. Agacha el hocico y sigue el rastro.',spots:[
+ ['b1','El suelo',74,65,'Rocket huele pequeñas marcas entre las piedras. No son de Chemi. Pertenecen a un animal pequeño.'],
+ ['b2','El fragmento azul',58,84,'Hay un pequeño hilo de tela que guarda un olor familiar. Rocket reconoce que ha pasado alguien del mismo hogar de Chemi.'],
+ ['b3','La galería',88,28,'El rastro sigue hacia una escalera que desciende al interior del castillo. Rocket se adelanta sin vacilar.']]},
+ {name:'El pasadizo de las trampas',short:'Pasadizo',img:'pasadizo',intro:'El camino se congela bajo sus patas. Bloques de hielo y piedras caen desde arriba. Aun así, entre los peligros, Rocket reconoce el rastro que debe seguir.',spots:[
+ ['c1','La escarcha',11,84,'La escarcha es resbaladiza. Rocket tendrá que moverse deprisa para evitar los bloques.'],
+ ['c2','El camino central',50,77,'El rastro se ve interrumpido por una serie de trampas. Las huellas doradas marcarán los pasos correctos.'],
+ ['c3','El fondo de la galería',50,42,'Desde el otro lado llega un sonido débil. Rocket no sabe quién es, pero no piensa volver atrás.']]}];
+const cageSpots=[['f1','Fresita',76,43,'¡Es Fresita! Reconoce a Rocket y se acerca a los barrotes. Está a salvo por ahora, pero no puede salir.'],['f2','La cerradura',58,57,'Un sello violeta mantiene cerrada la jaula. Rocket no puede romperlo con sus patas. Tendrá que esperar a Chemi.']];
+const phases=[
+ {name:'Hielo quebradizo',intro:'Recoge al menos 4 huellas y esquiva los bloques de hielo.',waves:7,target:4,interval:1.75,speed:235,hazards:1},
+ {name:'La galería derrumbada',intro:'El castillo tiembla. Recoge 5 huellas entre piedras e hielo.',waves:8,target:5,interval:1.42,speed:289,hazards:2},
+ {name:'El último rastro',intro:'Las trampas son más rápidas. Consigue al menos 6 huellas para llegar al final.',waves:9,target:6,interval:1.18,speed:340,hazards:2}
+];
+const fresh=()=>({room:0,stage:'explore',seen:[],phase:0,cageSeen:[],finished:false});
+let s=fresh(),musicOn=false,audioVersion=0,localMusic=null;
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&Number.isInteger(v.room)&&v.room>=0&&v.room<3&&['explore','chase','discovery','end'].includes(v.stage)&&Number.isInteger(v.phase)&&v.phase>=0&&v.phase<=3&&Array.isArray(v.seen)&&Array.isArray(v.cageSeen)){s={...fresh(),...v};}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s));}catch{}};
+const asset=n=>window.C15_ASSETS?.[n]||'../assets/escenarios/c15-'+n+'.webp';
+function setImage(id,n,alt){let e=$(id);e.src=asset(n);e.alt=alt;const box=e.closest('.scene');if(box){const ratio=()=>{if(e.naturalWidth&&e.naturalHeight)box.style.aspectRatio=e.naturalWidth+'/'+e.naturalHeight;};e.onload=ratio;if(e.complete)ratio();}}
+const audio=$('audio');audio.volume=C15.volume;
+function musicAsset(){return localMusic||'../assets/musica/'+C15.music;}
+function playMusic(){const v=++audioVersion;audio.play().then(()=>{if(v===audioVersion)$('musicStatus').textContent='';}).catch(()=>{if(v===audioVersion&&musicOn)$('musicStatus').textContent=DEMO?'Elige tu canción de prueba.':'Música no disponible; comprueba el archivo MP3.';});}
+$('music').onclick=()=>{musicOn=!musicOn;$('music').textContent=musicOn?'♫ Silenciar música':'♫ Activar música';$('music').setAttribute('aria-pressed',String(musicOn));if(musicOn){if(!audio.getAttribute('src'))audio.src=musicAsset();playMusic();}else{audioVersion++;audio.pause();$('musicStatus').textContent='';}};
+$('localExplore').onchange=e=>{const f=e.target.files[0];if(!f)return;if(localMusic)URL.revokeObjectURL(localMusic);localMusic=URL.createObjectURL(f);audioVersion++;audio.pause();audio.src=musicAsset();if(musicOn)playMusic();};
+const missing=i=>scenes[i].spots.filter(p=>!s.seen.includes(p[0])),ready=i=>!missing(i).length,cageReady=()=>cageSpots.every(p=>s.cageSeen.includes(p[0]));
+function view(id){for(const x of ['explore','chase','discovery','end'])$(x).hidden=x!==id;$('journal').hidden=true;$('journalBtn').setAttribute('aria-expanded','false');}
+function route(part){const host=$('route');host.replaceChildren();['Espejos','Galería','Pasadizo','Persecución','Fresita'].forEach((name,i)=>{const t=document.createElement('span');t.textContent=name;t.className=i===part?'active':i<part?'done':'';host.append(t);});}
+function buildSpots(id,list,seen,cb){const host=$(id);host.replaceChildren();for(const p of list){const [key,name,x,y]=p,b=document.createElement('button'),ic=document.createElement('span');b.className='hot'+(seen.includes(key)?' seen':'');b.style.left=x+'%';b.style.top=y+'%';b.title=name;b.setAttribute('aria-label',name);b.setAttribute('aria-pressed',String(seen.includes(key)));ic.textContent=seen.includes(key)?'✓':'✧';b.append(ic);b.onclick=()=>{if(!seen.includes(key)){seen.push(key);save();}b.classList.add('seen');b.setAttribute('aria-pressed','true');ic.textContent='✓';cb(p);};host.append(b);}}
+function gate(){const n=missing(s.room).length;$('clueCount').textContent='Pistas: '+(3-n)+'/3 · '+(n?'Faltan '+n:'¡Rastro encontrado!');$('clueCount').classList.toggle('complete',!n);$('next').disabled=!!n;}
+function showRoom(){stopRun();s.stage='explore';save();view('explore');route(s.room);const sc=scenes[s.room];$('sceneNum').textContent='RASTRO '+(s.room+1)+' DE 3';$('sceneName').textContent=sc.name;setImage('sceneImage',sc.img,sc.name);$('speaker').textContent='Narrador';$('dialogue').textContent=sc.intro;$('back').disabled=s.room===0;$('next').textContent=s.room===2?'Entrar al pasadizo →':'Seguir el rastro →';buildSpots('hotspots',sc.spots,s.seen,p=>{$('speaker').textContent=p[1];$('dialogue').textContent=p[4];gate();});gate();}
+$('next').onclick=()=>{if(!ready(s.room))return;if(s.room===2){if(s.phase>=3)showDiscovery();else showChase();}else{s.room++;showRoom();}};$('back').onclick=()=>{if(s.room){s.room--;showRoom();}};
+// Runner: 3 lanes with continuous horizontal dragging. A guaranteed open lane carries the clue each wave.
+const canvas=$('runner'),ctx=canvas.getContext('2d'),W=600,H=660,playerY=565,lanes=[115,300,485];
+const bg=new Image(),dog=new Image();bg.src=asset('pasadizo');dog.src=asset('rocket');
+let game=null,raf=0,last=0,drag=false,keys=new Set(),action=null,lastMessage='';
+function clamp(x,a,b){return Math.max(a,Math.min(b,x));}
+function stopRun(){if(raf)cancelAnimationFrame(raf);raf=0;last=0;if(game)game.running=false;drag=false;keys.clear();$('pause').disabled=true;}
+function overlay(eyebrow,title,text,label,cb){$('overlayEyebrow').textContent=eyebrow;$('overlayTitle').textContent=title;$('overlayText').textContent=text;$('runAction').textContent=label;$('runOverlay').hidden=false;action=cb;}
+$('runAction').onclick=()=>{if(action)action();};
+function newRun(){const cfg=phases[s.phase];const rows=[];let previous=-1;for(let i=0;i<cfg.waves;i++){let safe=Math.floor(Math.random()*3);if(safe===previous&&Math.random()<.65)safe=(safe+1+Math.floor(Math.random()*2))%3;previous=safe;const other=[0,1,2].filter(j=>j!==safe);if(cfg.hazards===1&&Math.random()<.5)other.reverse();rows.push({at:0.55+i*cfg.interval,safe,hazards:other.slice(0,cfg.hazards),kind:i%2?'rock':'ice',spawned:false});}
+ return {cfg,rows,items:[],x:W/2,target:W/2,t:0,hp:3,scents:0,flash:0,running:false,finished:false,total:rows.at(-1).at+(playerY+75)/cfg.speed+.38};}
+function setHud(){if(!game)return;$('hearts').textContent='♥ '.repeat(game.hp)+'♡ '.repeat(3-game.hp);$('hearts').setAttribute('aria-label',game.hp+' de 3 corazones');$('scents').textContent=game.scents+' / '+game.cfg.target;$('runPercent').textContent=Math.min(100,Math.floor(game.t/game.total*100))+' %';$('progressBar').style.width=Math.min(100,game.t/game.total*100)+'%';}
+function showChase(){stopRun();s.stage='chase';save();view('chase');route(3);game=newRun();$('phaseLabel').textContent='PERSECUCIÓN · FASE '+(s.phase+1)+' DE 3';$('phaseName').textContent=game.cfg.name;$('phaseIntro').textContent=game.cfg.intro;$('pause').textContent='Pausar';$('runStatus').textContent='';setHud();draw();overlay('FASE '+(s.phase+1),'¡Sigue el rastro!',game.cfg.intro,'Comenzar fase',startRun);}
+function startRun(){if(!game||game.finished)return;$('runOverlay').hidden=true;$('pause').disabled=false;$('pause').textContent='Pausar';game.running=true;last=0;raf=requestAnimationFrame(tick);}
+function pauseRun(){if(!game||!game.running)return;stopRun();overlay('PAUSA','Rocket espera','El progreso de este tramo se mantiene.','Continuar',startRun);}
+$('pause').onclick=pauseRun;document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseRun();});
+function targetFrom(e){if(!game?.running)return;let r=canvas.getBoundingClientRect();game.target=clamp((e.clientX-r.left)*W/r.width,65,W-65);}
+canvas.addEventListener('pointerdown',e=>{if(!game?.running)return;e.preventDefault();drag=true;canvas.setPointerCapture?.(e.pointerId);targetFrom(e);});
+canvas.addEventListener('pointermove',e=>{if(drag)targetFrom(e);});for(const evt of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(evt,()=>drag=false);
+function moveLane(dir){if(!game?.running)return;const closest=lanes.reduce((best,x,i)=>Math.abs(x-game.target)<Math.abs(lanes[best]-game.target)?i:best,0);game.target=lanes[clamp(closest+dir,0,2)];}
+$('moveLeft').onclick=()=>moveLane(-1);$('moveRight').onclick=()=>moveLane(1);
+window.addEventListener('keydown',e=>{if(!game?.running||!['ArrowLeft','ArrowRight','a','d','A','D'].includes(e.key))return;e.preventDefault();keys.add(e.key.toLowerCase());});window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
+function tick(now){if(!game?.running)return;let dt=last?Math.min(.05,(now-last)/1000):0;last=now;advance(dt);draw();if(game?.running)raf=requestAnimationFrame(tick);}
+function advance(dt){if(!game?.running)return;const g=game;g.t+=dt;g.flash=Math.max(0,g.flash-dt);if(keys.has('arrowleft')||keys.has('a'))g.target-=dt*510;if(keys.has('arrowright')||keys.has('d'))g.target+=dt*510;g.target=clamp(g.target,65,W-65);g.x+=clamp(g.target-g.x,-dt*820,dt*820);
+ for(const row of g.rows)if(!row.spawned&&g.t>=row.at){row.spawned=true;g.items.push({type:'paw',x:lanes[row.safe],y:-40,checked:false});for(const lane of row.hazards)g.items.push({type:row.kind,x:lanes[lane],y:-40,checked:false});}
+ for(const it of g.items){const old=it.y;it.y+=dt*g.cfg.speed;if(!it.checked&&old<playerY&&it.y>=playerY){it.checked=true;const dx=Math.abs(g.x-it.x);if(it.type==='paw'&&dx<61){g.scents++;it.hit=true;$('runStatus').textContent='✧ ¡Rastro encontrado!';}else if(it.type!=='paw'&&dx<66){g.hp=Math.max(0,g.hp-1);g.flash=.45;it.hit=true;$('runStatus').textContent='¡Cuidado! Rocket perdió un corazón.';}}}
+ g.items=g.items.filter(it=>it.y<H+70&&!it.hit);setHud();if(g.hp===0)finishRun(false,'Rocket necesita descansar.');else if(g.t>=g.total)finishRun(g.scents>=g.cfg.target,g.scents>=g.cfg.target?'':'Faltaron huellas. Sigue el rastro dorado.');
+}
+function finishRun(win,reason){const g=game;stopRun();g.finished=true;if(win){s.phase++;save();overlay('TRAMO SUPERADO','¡Buen trabajo, Rocket!',s.phase===3?'El rastro termina tras una puerta. Desde dentro se escucha un maullido.':'Rocket reunió '+g.scents+' huellas y puede seguir avanzando.',s.phase===3?'Investigar el maullido →':'Siguiente fase →',()=>s.phase===3?showDiscovery():showChase());}else{overlay('TRAMO NO SUPERADO','¡Inténtalo otra vez!',reason+' Conservas las fases anteriores.','Reintentar fase',showChase);}}
+function paw(x,y){ctx.save();ctx.translate(x,y);ctx.shadowColor='#f5d186';ctx.shadowBlur=16;ctx.fillStyle='#f9d28b';ctx.beginPath();ctx.ellipse(0,8,19,15,0,0,Math.PI*2);ctx.fill();for(const [a,b,r] of [[-18,-13,8],[-7,-24,8],[8,-24,8],[19,-12,8]]){ctx.beginPath();ctx.ellipse(a,b,r,r*1.2,0,0,Math.PI*2);ctx.fill();}ctx.restore();}
+function ice(x,y){ctx.save();ctx.translate(x,y);ctx.fillStyle='#a0d9ed';ctx.strokeStyle='#edfaff';ctx.lineWidth=2;ctx.shadowColor='#90d7f0';ctx.shadowBlur=8;ctx.beginPath();ctx.moveTo(-37,22);ctx.lineTo(-18,-30);ctx.lineTo(-5,-10);ctx.lineTo(7,-46);ctx.lineTo(37,22);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#4b90b8';ctx.beginPath();ctx.moveTo(7,-46);ctx.lineTo(7,22);ctx.lineTo(37,22);ctx.closePath();ctx.fill();ctx.restore();}
+function rock(x,y){ctx.save();ctx.translate(x,y);ctx.fillStyle='#746b7f';ctx.strokeStyle='#b9aebf';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-42,8);ctx.lineTo(-29,-24);ctx.lineTo(-6,-36);ctx.lineTo(28,-25);ctx.lineTo(42,5);ctx.lineTo(27,30);ctx.lineTo(-22,32);ctx.closePath();ctx.fill();ctx.stroke();ctx.strokeStyle='#44434e';ctx.beginPath();ctx.moveTo(-29,-24);ctx.lineTo(5,0);ctx.lineTo(28,-25);ctx.moveTo(5,0);ctx.lineTo(27,30);ctx.stroke();ctx.restore();}
+function draw(){if(!ctx)return;ctx.clearRect(0,0,W,H);ctx.fillStyle='#111727';ctx.fillRect(0,0,W,H);if(bg.complete&&bg.naturalWidth){const r=Math.max(W/bg.naturalWidth,H/bg.naturalHeight),w=bg.naturalWidth*r,h=bg.naturalHeight*r;ctx.drawImage(bg,(W-w)/2,(H-h)/2,w,h);}ctx.fillStyle='#10182b78';ctx.fillRect(0,0,W,H);ctx.strokeStyle='#ddc8f047';ctx.lineWidth=2;ctx.setLineDash([9,13]);ctx.lineDashOffset=game?-game.t*45:0;for(const x of [208,392]){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}ctx.setLineDash([]);ctx.fillStyle='#b5cde21b';ctx.fillRect(0,playerY-59,W,118);
+ if(!game)return;for(const it of game.items){if(it.type==='paw')paw(it.x,it.y);else if(it.type==='ice')ice(it.x,it.y);else rock(it.x,it.y);}ctx.save();ctx.translate(game.x,playerY);ctx.fillStyle='#06081488';ctx.beginPath();ctx.ellipse(0,35,56,18,0,0,Math.PI*2);ctx.fill();if(game.flash>0)ctx.globalAlpha=.45+Math.sin(game.flash*60)*.35;
+ if(dog.complete&&dog.naturalWidth){const r=Math.min(144/dog.naturalWidth,130/dog.naturalHeight),dw=dog.naturalWidth*r,dh=dog.naturalHeight*r;ctx.drawImage(dog,-dw/2,-dh/2,dw,dh);}else{ctx.font='68px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('🐕',0,0);}ctx.restore();
+}
+bg.onload=()=>{if(s.stage==='chase'&&!game?.running)draw();};dog.onload=bg.onload;
+function cageGate(){const count=cageSpots.filter(p=>s.cageSeen.includes(p[0])).length;$('cageCount').textContent='Descubrimientos: '+count+'/2';$('finish').disabled=!cageReady();}
+function showDiscovery(){stopRun();s.stage='discovery';save();view('discovery');route(4);setImage('cageArt','fresita','Rocket y Fresita en la celda');$('cageSpeaker').textContent='Narrador';$('cageText').textContent='Rocket frena en seco. Al fondo de la habitación escucha un maullido suave. Se acerca y reconoce a Fresita detrás de los barrotes. Mueve la cola y apoya el hocico contra el metal.';buildSpots('cageSpots',cageSpots,s.cageSeen,p=>{$('cageSpeaker').textContent=p[1];$('cageText').textContent=p[4];cageGate();});cageGate();}
+function showEnd(){stopRun();if(s.phase!==3||!cageReady())return;s.stage='end';s.finished=true;save();view('end');route(4);setImage('endArt','fresita','Rocket junto a Fresita, aún encerrada');if(!DEMO){try{localStorage.setItem(FOUND,'true');finish(24);}catch{}}}
+$('finish').onclick=()=>{if(cageReady())showEnd();};
+function renderJournal(){const host=$('entries');host.replaceChildren();let n=0;const add=(title,line)=>{n++;const d=document.createElement('div'),h=document.createElement('strong'),p=document.createElement('p');d.className='entry';h.textContent=title;p.textContent=line;d.append(h,p);host.append(d);};for(const sc of scenes)for(const p of sc.spots)if(s.seen.includes(p[0]))add(p[1],p[4]);for(let i=0;i<s.phase;i++)add('Persecución: '+phases[i].name,'Rocket siguió el rastro y superó las trampas de este tramo.');for(const p of cageSpots)if(s.cageSeen.includes(p[0]))add(p[1],p[4]);if(!n)host.textContent='Rocket aún no ha encontrado rastros.';}
+$('journalBtn').onclick=()=>{if($('journal').hidden){renderJournal();$('journal').hidden=false;$('journalBtn').setAttribute('aria-expanded','true');$('journal').scrollIntoView({behavior:'smooth',block:'nearest'});}else{$('journal').hidden=true;$('journalBtn').setAttribute('aria-expanded','false');}};$('closeJournal').onclick=()=>{$('journal').hidden=true;$('journalBtn').setAttribute('aria-expanded','false');};
+$('hint').onclick=()=>{if(s.stage==='explore'){$('speaker').textContent='Pista';$('dialogue').textContent=ready(s.room)?'Rocket ya tiene todas las pistas.':'Investiga: '+missing(s.room).map(p=>p[1]).join(', ')+'.';}else if(s.stage==='chase'){$('runStatus').textContent='Persigue las huellas doradas; cada fila deja al menos un carril seguro. No necesitas recogerlas todas.';}else if(s.stage==='discovery'){$('cageSpeaker').textContent='Pista';$('cageText').textContent='Examinar a Fresita y el sello de la cerradura. No hay forma de abrirla aún.';}else $('journalBtn').click();};
+function restart(ask=true){if(ask&&!confirm('¿Reiniciar solo el capítulo 15?'))return;stopRun();s=fresh();save();if(!DEMO){try{localStorage.removeItem(FOUND);localStorage.setItem('miau-completed-v3',JSON.stringify(completed().filter(n=>n!==24)));}catch{}}showRoom();window.scrollTo({top:0,behavior:'smooth'});}
+$('reset').onclick=()=>restart(true);$('replayDemo').onclick=()=>restart(false);
+if(DEMO){$('calendar').hidden=true;$('return').hidden=true;$('replayDemo').hidden=false;$('demoMusic').hidden=false;}else if(!available(24)||!GAME.published.includes(24)){$('locked').hidden=false;return;}
+$('level').hidden=false;
+for(let i=0;i<3;i++)if((s.stage!=='explore'||i<s.room)&&!ready(i)){s.room=i;s.stage='explore';s.finished=false;break;}
+if((s.stage==='discovery'||s.stage==='end')&&s.phase<3)s.stage='chase';
+if(s.stage==='chase'&&s.phase===3)s.stage='discovery';
+if(s.stage==='end'&&!cageReady())s.stage='discovery';
+if(s.stage==='end')showEnd();else if(s.stage==='discovery')showDiscovery();else if(s.stage==='chase')showChase();else showRoom();
+})();
