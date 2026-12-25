@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>El mundo olvidado · Operación Miau</title><link rel="stylesheet" href="dia-23.css?v=3"><script src="../game.js"></script><script defer src="dia-23.js?v=3"></script></head>
+<body><main>
+<nav><a id="calendar" href="../index.html">← Calendario</a><span>23 DIC · CAPÍTULO XIV</span></nav>
+<header><p class="eyebrow">OPERACIÓN MIAU · LOS SECRETOS DEL CASTILLO</p><h1>El mundo olvidado</h1><p class="subtitle">Hay recuerdos que se niegan a desaparecer.</p>
+<div class="tools"><button id="music" aria-pressed="false">♫ Activar música</button><button id="hint">✧ Pista</button><button id="journalBtn" aria-expanded="false">▤ Diario</button></div><div id="demoMusic" class="tools" hidden><label class="filePick">Elegir música de prueba<input id="localExplore" type="file" accept="audio/*"></label></div><p class="micro" id="musicStatus" aria-live="polite"></p></header>
+<section id="locked" class="panel" hidden><h2>Los recuerdos todavía duermen</h2><p>Regresa el 23 de diciembre.</p></section>
+<div id="level" hidden>
+<div class="route" id="route" aria-label="Ruta del capítulo"></div>
+<div class="statusbar"><span id="memoryCount">Recuerdos: 0/4</span><div class="memorymarks" id="memoryMarks"></div></div>
+<section class="panel" id="explore" hidden>
+<p class="eyebrow" id="sceneNum"></p><h2 id="sceneName"></h2>
+<div class="scene"><img id="sceneImage" alt=""><div id="hotspots"></div></div>
+<div class="dialogue"><p id="speaker" class="speaker"></p><p id="dialogue" aria-live="polite"></p></div>
+<p id="clueCount" class="clueCount" aria-live="polite"></p>
+<div class="tools between"><button id="back">← Volver</button><button id="next" class="gold" disabled>Reconstruir recuerdo →</button></div>
+<p class="micro">Toca cada símbolo ✧ para investigar. Necesitas descubrir todas las pistas.</p>
+</section>
+<section class="panel" id="puzzle" hidden>
+<p class="eyebrow" id="puzzleIndex"></p><h2 id="puzzleTitle"></h2><p id="puzzleIntro"></p>
+<div class="puzzle-layout">
+<div class="board-wrap"><div id="board" class="board" aria-label="Puzzle de fragmentos"></div><p id="puzzleStatus" class="clueCount" aria-live="polite"></p><p class="micro">Toca una pieza y después otra para intercambiarlas. También puedes arrastrarlas con el ratón.</p><div class="tools"><button id="previewImage" aria-expanded="false">Ver imagen guía</button><button id="shuffle">Mezclar de nuevo</button></div></div>
+<div id="guide" class="guide" hidden><p class="eyebrow">IMAGEN GUÍA</p><img id="guideArt" alt="Vista completa de la imagen que debes reconstruir"></div>
+</div>
+<div id="recovered" class="restored" hidden><p class="eyebrow" id="recoveredHeading">✧ RECUERDO RESTAURADO</p><img id="memoryArt" alt=""><div class="dialogue"><p class="speaker" id="memorySpeaker"></p><p id="memoryText"></p></div></div>
+<aside id="secret" class="secret" hidden><p class="eyebrow">MIENTRAS TANTO…</p><img id="secretArt" alt=""><div class="dialogue"><p class="speaker">Antichemi</p><p>En otro lugar, Antichemi acaricia un pequeño retazo de fotografía y lo guarda con cuidado en el bolsillo de su vestido. «Esto es lo único que nadie me quitará».</p><p>Chemi nunca ha visto ese fragmento. No sabe que Antichemi lo conserva.</p></div></aside><div class="tools between"><button id="puzzleBack">← Examinar escenario</button><button id="puzzleNext" class="gold" disabled>Continuar →</button></div>
+</section>
+<section class="panel ending" id="end" hidden>
+<p class="eyebrow">LOS CUATRO RECUERDOS · RESTAURADOS</p><h2>La luz al otro lado</h2><div class="scene portal"><img id="endArt" alt="Chemi sola ante un espejo intacto iluminado de oro"></div>
+<div class="dialogue"><p class="speaker">Chemi</p><p>«No puedo cambiar lo que le pasó a Antichemi. Pero quizá todavía pueda impedir que destruya los demás mundos».</p><p>La X de su mano deja de arder. Los recuerdos se convierten en pequeñas luces que flotan hacia el espejo. Al acercarse, Chemi siente un calor familiar. Parece que hay un hogar del otro lado.</p><p>«Rocket, Fresita, Tigre… no voy a rendirme. Voy a encontraros».</p></div>
+<div id="enterPrompt"><button id="approach" class="gold wide">Acercarse al espejo →</button></div>
+<div id="completion" hidden><div class="final-line">Chemi estira la mano hacia el cristal.<br>La luz la envuelve…<br><strong>Continuará.</strong></div><div class="end-card"><strong>Capítulo XIV superado</strong><span>🎁 Sorpresa desbloqueada en el mundo real.</span></div><a id="return" class="button gold wide" href="../index.html">Volver al calendario</a><button id="replayDemo" class="gold wide" hidden>Volver a jugar</button></div>
+</section>
+<section class="panel" id="journal" hidden><h2>Diario de recuerdos</h2><div id="entries"></div><button id="closeJournal">Cerrar diario</button></section>
+<button class="reset" id="reset">Reiniciar solo este capítulo</button>
+</div><footer>Una aventura hecha especialmente para ti. ♡</footer></main>
+<audio id="audio" loop preload="none"></audio></body></html>
